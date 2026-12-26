@@ -17,11 +17,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Find Gradle Wrapper
-        run: |
-          find . -name gradlew -type f
-
       - name: Build APK
+        working-directory: DaftarMoeinHoushmand
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
@@ -29,6 +26,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v5
         with:
-          name: Android-APK
-          path: '**/build/outputs/apk/debug/*.apk'
+          name: DaftarMoeinHoushmand-APK
+          path: DaftarMoeinHoushmand/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
